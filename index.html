@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porraslaskin</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Porrasgeometrian hahmotin</h1>
+        </div>
+        <button id="clearButton" class="ghost-button" type="button">
+          Tyhjennä syötteet
+        </button>
+      </section>
+
+      <section class="layout">
+        <section class="panel controls">
+          <div class="section-heading">
+            <h2>Mittojen syöttö</h2>
+          </div>
+
+          <form id="calculatorForm" class="field-grid" novalidate>
+            <label class="toggle">
+              <input id="endWithRiser" type="checkbox" />
+              <span>Päättyy nousuun</span>
+            </label>
+
+            <label class="field">
+              <span class="field-head"><span>Askelmien määrä</span><button class="field-clear" type="button" data-clear-field="stepCount" aria-label="Tyhjennä askelmien määrä">×</button></span>
+              <input data-field="stepCount" inputmode="numeric" placeholder="esim. 14" />
+            </label>
+
+            <label class="field">
+              <span class="field-head"><span>Nousu / askelma (mm)</span><button class="field-clear" type="button" data-clear-field="rise" aria-label="Tyhjennä nousu">×</button></span>
+              <input data-field="rise" inputmode="decimal" placeholder="esim. 175" />
+            </label>
+
+            <label class="field">
+              <span class="field-head"><span>Etenemä / askelma (mm)</span><button class="field-clear" type="button" data-clear-field="depth" aria-label="Tyhjennä etenemä">×</button></span>
+              <input data-field="depth" inputmode="decimal" placeholder="esim. 270" />
+            </label>
+
+            <label class="field">
+              <span class="field-head"><span>Kulma (°)</span><button class="field-clear" type="button" data-clear-field="angle" aria-label="Tyhjennä kulma">×</button></span>
+              <input data-field="angle" inputmode="decimal" placeholder="esim. 33" />
+            </label>
+
+            <label class="field">
+              <span class="field-head"><span>Juoksupituus (mm)</span><button class="field-clear" type="button" data-clear-field="runLength" aria-label="Tyhjennä juoksupituus">×</button></span>
+              <input data-field="runLength" inputmode="decimal" placeholder="esim. 5430" />
+            </label>
+
+            <label class="field">
+              <span class="field-head"><span>Vaakapituus (mm)</span><button class="field-clear" type="button" data-clear-field="projectedRun" aria-label="Tyhjennä vaakapituus">×</button></span>
+              <input data-field="projectedRun" inputmode="decimal" placeholder="esim. 3780" />
+            </label>
+
+            <label class="field">
+              <span class="field-head"><span>Korkeusero (mm)</span><button class="field-clear" type="button" data-clear-field="levelHeight" aria-label="Tyhjennä korkeusero">×</button></span>
+              <input data-field="levelHeight" inputmode="decimal" placeholder="esim. 2520" />
+            </label>
+          </form>
+
+          <div id="status" class="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel diagram-panel">
+          <div class="section-heading">
+            <h2>Kaavio</h2>
+          </div>
+
+          <div class="diagram-frame">
+            <svg id="diagram" viewBox="0 0 780 560" role="img" aria-label="Porraskaavio"></svg>
+          </div>
+
+          <dl class="summary" id="summary"></dl>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
